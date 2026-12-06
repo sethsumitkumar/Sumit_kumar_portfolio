@@ -1,5 +1,5 @@
 import React from "react";
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaFacebook, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
   // Smooth scroll function
@@ -38,7 +38,6 @@ const Footer = () => {
         {/* Social Media Icons - Responsive */}
         <div className="flex flex-wrap justify-center space-x-4 mt-6">
           {[
-            { icon: <FaLinkedin />, link: "www.linkedin.com/in/sumit-kumar-881041254" },
             { icon: <FaYoutube />, link: "https://youtube.com/@dsa.hindii?si=HKCUrJKdu30v-u39" },
             
           ].map((item, index) => (

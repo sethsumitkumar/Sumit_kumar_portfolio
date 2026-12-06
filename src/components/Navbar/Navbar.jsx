@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -79,11 +79,6 @@ const Navbar = () => {
       name: "GitHub",
       url: "https://github.com/sethsumitkumar",
       icon: <FaGithub size={22} />,
-    },
-    {
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/sumit-kumar-881041254/",
-      icon: <FaLinkedin size={22} />,
     },
   ];
 

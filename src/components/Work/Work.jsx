@@ -2,6 +2,17 @@
 import React, { useEffect, useState } from "react";
 import { projects } from "../../constants";
 
+const projectGroups = [
+  {
+    heading: "Contract Work",
+    items: projects.filter((project) => project.contractWork),
+  },
+  {
+    heading: "Other Projects",
+    items: projects.filter((project) => !project.contractWork),
+  },
+];
+
 const Work = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
@@ -51,55 +62,59 @@ const Work = () => {
         </p>
       </div>
 
-      {/* Projects Grid */}
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-8 md:grid-cols-2 xl:grid-cols-3">
-        {projects.map((project) => (
-          <button
-            key={project.id}
-            type="button"
-            onClick={() => handleOpenModal(project)}
-            aria-label={`View details for ${project.title}`}
-            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gray-900/90 text-left shadow-xl transition duration-300 hover:-translate-y-2 hover:border-purple-500/60 hover:shadow-purple-500/20 focus:outline-none focus:ring-2 focus:ring-purple-500"
-          >
-            {/* Project Image */}
-            <div className="w-full overflow-hidden p-4">
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                className="h-48 w-full rounded-xl bg-white object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </div>
+      {projectGroups.map(({ heading, items }) => (
+        <section key={heading} className="mx-auto mb-12 max-w-7xl last:mb-0">
+          <h3 className="mb-5 text-2xl font-bold text-white">{heading}</h3>
+          <div className="mx-auto grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {items.map((project) => (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => handleOpenModal(project)}
+                aria-label={`View details for ${project.title}`}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gray-900/90 text-left shadow-xl transition duration-300 hover:-translate-y-2 hover:border-purple-500/60 hover:shadow-purple-500/20 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                {/* Project Image */}
+                {project.image && <div className="w-full overflow-hidden p-4">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="h-48 w-full rounded-xl bg-white object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>}
 
-            {/* Project Details */}
-            <div className="flex flex-1 flex-col p-6 pt-2">
-              <h3 className="mb-3 text-xl font-bold leading-snug text-white">
-                {project.title}
-              </h3>
+                {/* Project Details */}
+                <div className={`flex flex-1 flex-col p-6 ${project.image ? "pt-2" : ""}`}>
+                  <h4 className="mb-3 text-xl font-bold leading-snug text-white">
+                    {project.title}
+                  </h4>
 
-              <p className="mb-5 line-clamp-4 text-sm leading-6 text-gray-400">
-                {project.description}
-              </p>
+                  <p className="mb-5 line-clamp-4 text-sm leading-6 text-gray-400">
+                    {project.description}
+                  </p>
 
-              {/* Technology Tags */}
-              <div className="mt-auto flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-purple-500/20 bg-[#251f38] px-3 py-1.5 text-xs font-medium text-purple-300"
-                  >
-                    {tag}
+                  {/* Technology Tags */}
+                  <div className="mt-auto flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-purple-500/20 bg-[#251f38] px-3 py-1.5 text-xs font-medium text-purple-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <span className="mt-6 text-sm font-semibold text-purple-300 transition group-hover:text-purple-200">
+                    View Project Details ↗
                   </span>
-                ))}
-              </div>
-
-              <span className="mt-6 text-sm font-semibold text-purple-300 transition group-hover:text-purple-200">
-                View Project Details ↗
-              </span>
-            </div>
-          </button>
-        ))}
-      </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
 
       {/* Project Details Modal */}
       {selectedProject && (
@@ -136,13 +151,13 @@ const Work = () => {
 
             {/* Modal Content */}
             <div className="p-5 sm:p-7">
-              <div className="flex min-h-48 items-center justify-center overflow-hidden rounded-xl bg-white p-2 sm:min-h-64">
+              {selectedProject.image && <div className="flex min-h-48 items-center justify-center overflow-hidden rounded-xl bg-white p-2 sm:min-h-64">
                 <img
                   src={selectedProject.image}
                   alt={`${selectedProject.title} preview`}
                   className="max-h-[55vh] w-full rounded-lg object-contain"
                 />
-              </div>
+              </div>}
 
               <p className="mt-6 text-sm leading-7 text-gray-300 sm:text-base">
                 {selectedProject.description}

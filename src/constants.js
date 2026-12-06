@@ -157,6 +157,7 @@ export const experiences = [
     role: 'Frontend Developer',
     company: 'GatherItAll | Early-Stage Startup | Remote | US Company',
     date: 'July 2026 – September 2026',
+    contractPdf: `${import.meta.env.BASE_URL}gatheritall-employment-contract.pdf`,
     responsibilities: [
       'Worked on frontend development for the GatherItAll website using Next.js, React, TypeScript, and Tailwind CSS.',
       'Developed and refined website sections, page layouts, navigation, and responsive UI components.',
@@ -206,6 +207,22 @@ export const education = [
 
 // Projects Section
 export const projects = [
+  {
+    id: 6,
+    title: 'Sthoram',
+    description: 'Website development for Sthoram.',
+    contractWork: true,
+    tags: ['Website'],
+    webapp: 'https://www.sthoram.com/',
+  },
+  {
+    id: 7,
+    title: 'Hotel Parijat',
+    description: 'The latest website design for Hotel Parijat.',
+    contractWork: true,
+    tags: ['Web Design'],
+    webapp: 'https://hotel-parijat.sumit-and-code.workers.dev/',
+  },
   {
     id: 1,
     title: 'Zomato MERN Project',

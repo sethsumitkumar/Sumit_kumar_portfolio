@@ -95,6 +95,17 @@ EXPERIENCE
             </ul>
           )}
 
+          {experience.contractPdf && (
+            <a
+              href={experience.contractPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex rounded-xl bg-purple-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-purple-500"
+            >
+              View Employment Contract (PDF) ↗
+            </a>
+          )}
+
           {/* Skills */}
           {experience.skills?.length > 0 && (
             <div className="mt-5">

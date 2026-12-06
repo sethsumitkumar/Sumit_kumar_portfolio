@@ -14,7 +14,7 @@ const certificates = [
     issuer: "Microsoft",
     date: "9 September 2026",
     image: az900Logo,
-    link: "https://learn.microsoft.com/en-gb/users/sumitkumar-3491/credentials/e7fe01854f31edaf?ref=https%3A%2F%2Fwww.linkedin.com%2F",
+    link: "https://learn.microsoft.com/en-gb/users/sumitkumar-3491/credentials/e7fe01854f31edaf",
     category: "Cloud Computing",
   },
   {
@@ -23,7 +23,7 @@ const certificates = [
     issuer: "Microsoft",
     date: "21 September 2026",
     image: dp900Logo,
-    link: "https://learn.microsoft.com/en-gb/users/sumitkumar-8011/credentials/bfe446c033da6c3b?ref=https%3A%2F%2Fwww.linkedin.com%2F",
+    link: "https://learn.microsoft.com/en-gb/users/sumitkumar-8011/credentials/bfe446c033da6c3b",
     category: "Data Fundamentals",
   },
   {
